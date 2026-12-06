@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ruff_cache/
+.coverage
+
+# makepkg output (building the PKGBUILD locally)
+/src/
+/pkg/
+*.pkg.tar.*
+how-omarchy-*.tar.gz
