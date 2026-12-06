@@ -6,10 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-11-18
+## [1.0.1] - 2026-12-06
 
-First release of the rewrite. The `v1.0.0` tag was created before the rewrite was merged and contains
-the 0.6.6 code; use 1.0.1 or later.
+First release of the rewrite.
 
 A distilled rewrite. `how` is again one small Python file: ask in plain words, get one command with a
 safety badge, copied to your clipboard. See [docs/DESIGN.md](docs/DESIGN.md) for what was cut and why.
@@ -115,5 +114,4 @@ safety badge, copied to your clipboard. See [docs/DESIGN.md](docs/DESIGN.md) for
   exits 1 instead of answering from the offline engine. `how reflex`, `--offline` and `--reflex` still
   work when asked for explicitly.
 
-[1.0.1]: https://github.com/mtudls/how/compare/v1.0.0...v1.0.1
-[0.6.6]: https://github.com/mtudls/how/compare/v0.6.5...v1.0.0
+[1.0.1]: https://github.com/mtudls/how/releases/tag/v1.0.1
