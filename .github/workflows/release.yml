@@ -50,7 +50,13 @@ jobs:
         run: |
           set -euo pipefail
           url="https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${GITHUB_REF_NAME}.tar.gz"
-          sum="$(curl -fsSL --retry 3 "$url" | sha256sum | cut -d' ' -f1)"
+          # The archive for a tag that was pushed seconds ago is not always served yet,
+          # so keep trying for about a minute and say clearly if it never arrives.
+          if ! curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors -o "$RUNNER_TEMP/src.tar.gz" "$url"; then
+            echo "::error::could not download $url"
+            exit 1
+          fi
+          sum="$(sha256sum "$RUNNER_TEMP/src.tar.gz" | cut -d' ' -f1)"
           echo "tarball sha256: $sum"
           grep -q "^sha256sums=('SKIP')$" PKGBUILD
           grep -q $'^\tsha256sums = SKIP$' .SRCINFO

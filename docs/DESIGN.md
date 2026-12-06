@@ -21,7 +21,7 @@ By 0.6.6 `how` had grown to a single 6,400-line script with a long list of subsy
 when it was added. Together they made the tool hard to read, hard to test and hard to trust: a user could
 not easily say what it read, what it sent, or why it answered the way it did.
 
-1.0.0 follows the author's own 295-line direction (the `how-small` branch) and keeps only what serves the
+1.0.0 follows the author's own 295-line sketch and keeps only what serves the
 concept. Target: one Python file, standard library only, Python 3.9+, a few hundred readable lines.
 
 | Cut | Why |
